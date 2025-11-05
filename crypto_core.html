@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crypto Core is a secure, user-friendly cryptocurrency platform for prices, converter, P2P, wallet, and more.">
+    <meta name="theme-color" content="#3b82f6">
+    <title>Crypto Core - Modern Cryptocurrency Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" data-page="home">
+                    <i class="fas fa-coins logo-icon"></i>
+                    Crypto Core
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+                
+                <nav>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="#" class="nav-link active" data-page="home">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-page="prices">Prices</a></li>
+                        <li><a href="#" class="nav-link" data-page="converter">Converter</a></li>
+                        <li><a href="#" class="nav-link" data-page="p2p">P2P Marketplace</a></li>
+                        <li><a href="#" class="nav-link" data-page="buy">Buy Crypto</a></li>
+                        <li><a href="#" class="nav-link" data-page="sell">Sell Crypto</a></li>
+                        <li><a href="#" class="nav-link" data-page="wallet">Wallet</a></li>
+                        <li><a href="#" class="nav-link" data-page="admin">Admin</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <button class="btn btn-secondary" id="demoModeBtn">
+                        <i class="fas fa-rocket"></i>
+                        Demo Mode
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Trade Smarter with Crypto Core</h1>
+                    <p class="hero-subtitle">The most secure and user-friendly cryptocurrency platform</p>
+                    <div class="d-flex justify-center gap-sm">
+                        <button class="btn btn-primary">Get Started</button>
+                        <button class="btn btn-neon">Learn More</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <div class="stat-value" id="totalUsers">2.5M+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value" id="dailyVolume">$850M+</div>
+                    <div class="stat-label">Daily Volume</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value" id="supportedCoins">150+</div>
+                    <div class="stat-label">Supported Coins</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value" id="countries">180+</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+            </div>
+
+            <div class="featured-coins">
+                <h2 class="card-title text-center mb-lg">Featured Cryptocurrencies</h2>
+                <div class="grid grid-4">
+                    <div class="card coin-card">
+                        <div class="coin-icon">B</div>
+                        <div class="coin-info">
+                            <div class="coin-name">Bitcoin</div>
+                            <div class="coin-symbol">BTC</div>
+                        </div>
+                        <div class="coin-details">
+                            <div class="coin-price">$<span id="btc-price">45,231.50</span></div>
+                            <div class="coin-change price-up">+2.5%</div>
+                        </div>
+                    </div>
+                    <div class="card coin-card">
+                        <div class="coin-icon">E</div>
+                        <div class="coin-info">
+                            <div class="coin-name">Ethereum</div>
+                            <div class="coin-symbol">ETH</div>
+                        </div>
+                        <div class="coin-details">
+                            <div class="coin-price">$<span id="eth-price">3,210.75</span></div>
+                            <div class="coin-change price-up">+1.8%</div>
+                        </div>
+                    </div>
+                    <div class="card coin-card">
+                        <div class="coin-icon">U</div>
+                        <div class="coin-info">
+                            <div class="coin-name">Tether</div>
+                            <div class="coin-symbol">USDT</div>
+                        </div>
+                        <div class="coin-details">
+                            <div class="coin-price">$<span id="usdt-price">1.00</span></div>
+                            <div class="coin-change">0.0%</div>
+                        </div>
+                    </div>
+                    <div class="card coin-card">
+                        <div class="coin-icon">C</div>
+                        <div class="coin-info">
+                            <div class="coin-name">Cardano</div>
+                            <div class="coin-symbol">ADA</div>
+                        </div>
+                        <div class="coin-details">
+                            <div class="coin-price">$<span id="ada-price">0.52</span></div>
+                            <div class="coin-change price-down">-0.5%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Portfolio Summary</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="balance-amount">$12,458.32</div>
+                        <div class="balance-equivalent">≈ 0.275 BTC</div>
+                        <div class="d-flex gap-sm mt-md">
+                            <button class="btn btn-primary">Deposit</button>
+                            <button class="btn btn-secondary">Withdraw</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Activity</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-list">
+                            <div class="activity-item d-flex justify-between align-center mb-sm">
+                                <div>
+                                    <div class="activity-type">Buy</div>
+                                    <div class="activity-details text-muted">0.05 BTC</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="activity-amount">+$2,250.00</div>
+                                    <div class="activity-date text-muted">2 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item d-flex justify-between align-center mb-sm">
+                                <div>
+                                    <div class="activity-type">Sell</div>
+                                    <div class="activity-details text-muted">10.5 ETH</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="activity-amount">-$32,500.00</div>
+                                    <div class="activity-date text-muted">1 day ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item d-flex justify-between align-center">
+                                <div>
+                                    <div class="activity-type">Deposit</div>
+                                    <div class="activity-details text-muted">USDT</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="activity-amount">+$5,000.00</div>
+                                    <div class="activity-date text-muted">3 days ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prices Page -->
+        <section id="prices" class="page">
+            <div class="prices-header">
+                <h1 class="card-title">Cryptocurrency Prices</h1>
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="form-control search-input" placeholder="Search coins...">
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Market Overview</h3>
+                    <div class="chart-controls">
+                        <button class="chart-range-btn active">1H</button>
+                        <button class="chart-range-btn">24H</button>
+                        <button class="chart-range-btn">7D</button>
+                        <button class="chart-range-btn">30D</button>
+                        <button class="chart-range-btn">1Y</button>
+                        <button class="chart-range-btn">MAX</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-md">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Coin</th>
+                                <th>Price</th>
+                                <th>24h Change</th>
+                                <th>24h Volume</th>
+                                <th>Market Cap</th>
+                                <th>Last 7 Days</th>
+                            </tr>
+                        </thead>
+                        <tbody id="coinsTable">
+                            <!-- Coin rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Converter Page -->
+        <section id="converter" class="page">
+            <h1 class="card-title text-center mb-lg">Crypto Converter</h1>
+            
+            <div class="converter-card card">
+                <div class="card-body">
+                    <div class="converter-row">
+                        <div class="converter-input">
+                            <label class="form-label">You Send</label>
+                            <div class="d-flex gap-sm">
+                                <input type="number" class="form-control" value="1" id="fromAmount">
+                                <select class="form-control form-select" id="fromCurrency">
+                                    <option value="BTC">BTC</option>
+                                    <option value="ETH" selected>ETH</option>
+                                    <option value="USDT">USDT</option>
+                                    <option value="ADA">ADA</option>
+                                    <option value="USD">USD</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="converter-row">
+                        <div class="converter-swap">
+                            <button class="swap-btn" id="swapCurrencies">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="converter-row">
+                        <div class="converter-input">
+                            <label class="form-label">You Get</label>
+                            <div class="d-flex gap-sm">
+                                <input type="number" class="form-control" id="toAmount" readonly>
+                                <select class="form-control form-select" id="toCurrency">
+                                    <option value="BTC">BTC</option>
+                                    <option value="ETH">ETH</option>
+                                    <option value="USDT" selected>USDT</option>
+                                    <option value="ADA">ADA</option>
+                                    <option value="USD">USD</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quote-details">
+                        <div class="quote-row">
+                            <span>Exchange Rate</span>
+                            <span id="exchangeRate">1 ETH = 3,210.75 USDT</span>
+                        </div>
+                        <div class="quote-row">
+                            <span>Fee</span>
+                            <span id="converterFee">0.25%</span>
+                        </div>
+                        <div class="quote-row">
+                            <span>Slippage</span>
+                            <span id="slippage">0.05%</span>
+                        </div>
+                        <div class="quote-timer">
+                            Quote expires in: <span id="quoteTimer">02:59</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary w-100 mt-md" id="convertBtn">
+                        Convert Now
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- P2P Marketplace Page -->
+        <section id="p2p" class="page">
+            <h1 class="card-title mb-lg">P2P Marketplace</h1>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <span class="form-label">Payment Method:</span>
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Azizi</button>
+                    <button class="filter-btn">Islami</button>
+                    <button class="filter-btn">Pashtani</button>
+                    <button class="filter-btn">Bank-e-Millie</button>
+                </div>
+                <div class="filter-group">
+                    <span class="form-label">Currency:</span>
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">BTC</button>
+                    <button class="filter-btn">ETH</button>
+                    <button class="filter-btn">USDT</button>
+                </div>
+            </div>
+            
+            <div class="offers-list">
+                <!-- Offer cards will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Buy Crypto Page -->
+        <section id="buy" class="page">
+            <h1 class="card-title text-center mb-lg">Buy Cryptocurrency</h1>
+            
+            <div class="flow-steps">
+                <div class="step active">
+                    <div class="step-icon">1</div>
+                    <div class="step-label">Select Amount</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <div class="step-label">Payment</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <div class="step-label">Confirmation</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">4</div>
+                    <div class="step-label">Complete</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <div class="flow-content">
+                        <h3 class="card-title text-center">How much would you like to buy?</h3>
+                        
+                        <div class="form-group mt-lg">
+                            <label class="form-label">Cryptocurrency</label>
+                            <select class="form-control form-select" id="buyCrypto">
+                                <option value="BTC">Bitcoin (BTC)</option>
+                                <option value="ETH">Ethereum (ETH)</option>
+                                <option value="USDT">Tether (USDT)</option>
+                                <option value="ADA">Cardano (ADA)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Amount (USD)</label>
+                            <input type="number" class="form-control" id="buyAmount" value="100">
+                        </div>
+                        
+                        <div class="quote-details mt-md">
+                            <div class="quote-row">
+                                <span>You'll receive</span>
+                                <span id="buyReceive">0.0021 BTC</span>
+                            </div>
+                            <div class="quote-row">
+                                <span>Fee</span>
+                                <span id="buyFee">$2.50</span>
+                            </div>
+                            <div class="quote-row">
+                                <span>Total</span>
+                                <span id="buyTotal">$102.50</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary w-100 mt-lg" id="buyContinue">
+                            Continue to Payment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sell Crypto Page -->
+        <section id="sell" class="page">
+            <h1 class="card-title text-center mb-lg">Sell Cryptocurrency</h1>
+            
+            <div class="flow-steps">
+                <div class="step active">
+                    <div class="step-icon">1</div>
+                    <div class="step-label">Select Amount</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <div class="step-label">Withdrawal</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <div class="step-label">Confirmation</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">4</div>
+                    <div class="step-label">Complete</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <div class="flow-content">
+                        <h3 class="card-title text-center">How much would you like to sell?</h3>
+                        
+                        <div class="form-group mt-lg">
+                            <label class="form-label">Cryptocurrency</label>
+                            <select class="form-control form-select" id="sellCrypto">
+                                <option value="BTC">Bitcoin (BTC)</option>
+                                <option value="ETH">Ethereum (ETH)</option>
+                                <option value="USDT">Tether (USDT)</option>
+                                <option value="ADA">Cardano (ADA)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Amount</label>
+                            <input type="number" class="form-control" id="sellAmount" value="0.1">
+                        </div>
+                        
+                        <div class="quote-details mt-md">
+                            <div class="quote-row">
+                                <span>You'll receive</span>
+                                <span id="sellReceive">$4,450.00</span>
+                            </div>
+                            <div class="quote-row">
+                                <span>Fee</span>
+                                <span id="sellFee">$11.25</span>
+                            </div>
+                            <div class="quote-row">
+                                <span>Total</span>
+                                <span id="sellTotal">$4,438.75</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary w-100 mt-lg" id="sellContinue">
+                            Continue to Withdrawal
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wallet Page -->
+        <section id="wallet" class="page">
+            <h1 class="card-title mb-lg">My Wallet</h1>
+            
+            <div class="balance-card card mb-lg">
+                <div class="balance-amount">$12,458.32</div>
+                <div class="balance-equivalent">≈ 0.275 BTC</div>
+                <div class="wallet-actions mt-md">
+                    <button class="btn btn-primary">Deposit</button>
+                    <button class="btn btn-secondary">Withdraw</button>
+                    <button class="btn btn-secondary">Swap</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Balances</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Asset</th>
+                                        <th>Balance</th>
+                                        <th>Available</th>
+                                        <th>Locked</th>
+                                        <th>USD Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="walletBalances">
+                                    <!-- Wallet balances will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Transactions</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="transaction-list">
+                            <!-- Transactions will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Page -->
+        <section id="admin" class="page">
+            <h1 class="card-title mb-lg">Admin Dashboard</h1>
+            
+            <div class="admin-stats">
+                <div class="card admin-card">
+                    <div class="admin-value">150</div>
+                    <div class="admin-label">Supported Coins</div>
+                </div>
+                <div class="card admin-card">
+                    <div class="admin-value">2.5M</div>
+                    <div class="admin-label">Active Users</div>
+                </div>
+                <div class="card admin-card">
+                    <div class="admin-value">$850M</div>
+                    <div class="admin-label">24h Volume</div>
+                </div>
+                <div class="card admin-card">
+                    <div class="admin-value">12,458</div>
+                    <div class="admin-label">Pending KYC</div>
+                </div>
+            </div>
+            
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Coin Management</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Coin</th>
+                                        <th>Status</th>
+                                        <th>Deposit Fee</th>
+                                        <th>Withdrawal Fee</th>
+                                        <th>Min. Deposit</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminCoins">
+                                    <!-- Admin coins will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Fee Settings</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="fee-settings">
+                            <div class="form-group">
+                                <label class="form-label">Trading Fee (%)</label>
+                                <input type="number" class="form-control" value="0.25" step="0.01" min="0" max="1">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Withdrawal Fee (Fixed)</label>
+                                <input type="number" class="form-control" value="10.00" step="0.01" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Deposit Fee (%)</label>
+                                <input type="number" class="form-control" value="0.00" step="0.01" min="0" max="1">
+                            </div>
+                            <button class="btn btn-primary">Save Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-md">
+                <div class="card-header">
+                    <h3 class="card-title">Export Data</h3>
+                </div>
+                <div class="card-body">
+                    <p class="mb-md">Export transaction data for reporting and analysis.</p>
+                    <div class="d-flex gap-sm">
+                        <button class="btn btn-secondary" id="exportCSV">
+                            <i class="fas fa-file-csv"></i> Export CSV
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-file-pdf"></i> Export PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="page">
+            <h1 class="card-title text-center mb-lg">About Crypto Core</h1>
+            
+            <div class="card mb-lg">
+                <div class="card-body">
+                    <h3 class="card-title">Our Mission</h3>
+                    <p class="mb-md">Crypto Core is dedicated to making cryptocurrency accessible to everyone. We provide a secure, user-friendly platform for buying, selling, and trading digital assets.</p>
+                    
+                    <h3 class="card-title">Security First</h3>
+                    <p class="mb-md">We employ industry-leading security measures including cold storage, two-factor authentication, and regular security audits to protect your assets.</p>
+                    
+                    <h3 class="card-title">Legal & Compliance</h3>
+                    <p>We are committed to regulatory compliance and operate in accordance with international KYC/AML standards. All users are required to complete identity verification before trading.</p>
+                </div>
+            </div>
+            
+            <h2 class="card-title text-center mb-lg">Our Team</h2>
+            
+            <div class="team-grid">
+                <div class="card team-card">
+                    <div class="team-avatar">AJ</div>
+                    <div class="team-name">Ahmad Jawid</div>
+                    <div class="team-role">CEO & Founder</div>
+                    <div class="team-bio">10+ years in fintech and blockchain technology. Former lead at Blockchain Solutions Inc.</div>
+                </div>
+                
+                <div class="card team-card">
+                    <div class="team-avatar">SK</div>
+                    <div class="team-name">Sara Khan</div>
+                    <div class="team-role">CTO</div>
+                    <div class="team-bio">Expert in distributed systems and cryptography. PhD in Computer Science from Stanford.</div>
+                </div>
+                
+                <div class="card team-card">
+                    <div class="team-avatar">MR</div>
+                    <div class="team-name">Mohammad Rahim</div>
+                    <div class="team-role">Head of Security</div>
+                    <div class="team-bio">Cybersecurity specialist with background in ethical hacking and digital forensics.</div>
+                </div>
+                
+                <div class="card team-card">
+                    <div class="team-avatar">FN</div>
+                    <div class="team-name">Fatima Noori</div>
+                    <div class="team-role">Legal Counsel</div>
+                    <div class="team-bio">Regulatory compliance expert with focus on international cryptocurrency laws.</div>
+                </div>
+            </div>
+            
+            <div class="card mt-lg">
+                <div class="card-body text-center">
+                    <h3 class="card-title">Contact Us</h3>
+                    <p class="mb-md">Have questions? Reach out to our support team 24/7.</p>
+                    <div class="d-flex justify-center gap-sm">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-envelope"></i> Email Support
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-comment-dots"></i> Live Chat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Crypto Core</h3>
+                    <p>The most secure and user-friendly cryptocurrency platform for trading digital assets.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Products</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="prices">Prices & Charts</a></li>
+                        <li><a href="#" data-page="converter">Converter</a></li>
+                        <li><a href="#" data-page="p2p">P2P Marketplace</a></li>
+                        <li><a href="#" data-page="buy">Buy Crypto</a></li>
+                        <li><a href="#" data-page="sell">Sell Crypto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="about">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">System Status</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Disclosures</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Crypto Core. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JavaScript -->
+    <script src="assets/js/app.js" defer></script>
+</body>
+</html>
